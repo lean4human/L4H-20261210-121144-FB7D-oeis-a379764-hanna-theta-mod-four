@@ -24,6 +24,30 @@
           "value": "这两条猜想确定了每个正次项系数模 4 的余数。非平方下标的余数为 0，平方下标的余数由 $(-1)^{n-1}$ 给出。因此，将级数系数模 2 约化后，非零项的下标恰好是正平方数。"
         }
       },
+      "review": {
+        "boundary_cases": "Normalization fixes a(0) = 0 and a(1) = 1. The equation includes degree zero and the smallest allowed window, while both coefficient conjectures begin at n = 1.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists. For each admissible series and index, one integer equal to the rational coefficient satisfies both square biconditionals and the nonsquare divisibility implication.",
+          "correspondence": "The frozen target uses PowerSeries, LaurentSeries, a closed integer interval and an explicit integer witness. The proposition contains both original conjectures with both biconditionals intact.",
+          "definitions": "The title and FORMULA (1) give the bilateral summand and Jacobi theta identity. The left side is read coefficientwise over rational Laurent series using the binding convention in issue 18830.",
+          "hypotheses": "Every series in the universal clause is a normalized rational formal power series satisfying all coefficient windows. The coefficient conclusions range over positive indices only.",
+          "reviewer": "site-review-HYeZxQVQ3w_n5gyKOBuIudsmmbhJAXgndIun2U1m4Lo",
+          "scope": "The formalization is specific to OEIS A379764 and its recorded finite-window convention. The positive-index arithmetic has the complete scope of both COMMENTS paragraphs.",
+          "source_statement": "OEIS A379764 COMMENTS paragraphs 1 and 2 give the odd-square equivalence, signed congruence equivalence and nonsquare divisibility at every positive index."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. Its source interpretation is the one recorded in TrureTuring issue 18830. The separately cited TrureTuring theorem supplies the proof, and the target itself does not depend on it.",
+        "domains": "A lies in ℚ[[x]], the summand in ℚ((x)), the summand index and coefficient witness in ℤ, and the coefficient degree, window bound and positive index in ℕ.",
+        "evidence": {
+          "audit_sha256": "77096367fc1ae0747b7b769c68b41ea61f51f96e9251b62ed08ca887111a58a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ec22e61a6507a88f2c1d8b7173afc806d1504206ef4623bd75b94d358488214"
+        },
+        "nonvacuity": "Existence requires an actual series satisfying all the normalized equations. The universal clause then includes n = 1, n = 2 and every larger index.",
+        "preparer": "site-publication-7c7ad2fde0c7228dc7898f904ac67a6bb82b1ca1",
+        "reviewer": "site-review-HYeZxQVQ3w_n5gyKOBuIudsmmbhJAXgndIun2U1m4Lo",
+        "source_sha256": "5ff78a9a6ea0204f62152def83b9fcbc38303e40422e2f84597935b88a29f933",
+        "target_digest": "d0fa16e4df59e53b7d3f48af31cc5966cb1e8d4d19ee836c6d05aec04626e502"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7c7ad2fde0c7228dc7898f904ac67a6bb82b1ca1",
         "sha256": "5ff78a9a6ea0204f62152def83b9fcbc38303e40422e2f84597935b88a29f933"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0fa16e4df59e53b7d3f48af31cc5966cb1e8d4d19ee836c6d05aec04626e502"
     }
   }
