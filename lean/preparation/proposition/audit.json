@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Existence includes the degree-zero coefficient equation and the separately prescribed first coefficient.",
+      "clause": "normalized-solution-exists",
+      "conclusion": "The first conjunct proves existence of a normalized solution to the defining equation.",
+      "definitions": "The binder is inferred as PowerSeries ℚ from HannaA379764.IsGF and ranges over formal series.",
+      "dependencies": "The equation is specified in A379764 FORMULA (1) and interpreted by the coefficientwise convention in issue 18830.",
+      "hypotheses": "A witness must satisfy both normalization equalities and the coefficient identity in every allowed window.",
+      "nonvacuity": "The existential conjunct supplies a real witness requirement rather than relying on the universal assertion alone.",
+      "quantifiers": "There exists at least one rational formal power series A satisfying the entire IsGF predicate.",
+      "scope_and_credit": "Existence is an explicit nonvacuity obligation of the frozen formalization. Hanna states two coefficient conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is fixed by the normalization. Degree one is the first index in OFFSET and the displayed series starts with x.",
+      "clause": "normalization",
+      "conclusion": "The two equalities fix the normalization before any positive-index arithmetic conclusion is taken.",
+      "definitions": "PowerSeries.constantCoeff A denotes [x^0]A(x) and PowerSeries.coeff 1 A denotes [x^1]A(x).",
+      "dependencies": "A379764 FORMULA lines 245–247 start at index one. OFFSET and EXAMPLE at lines 184 and 267 support the normalization.",
+      "hypotheses": "Each admissible series has constant coefficient zero and linear coefficient one in ℚ.",
+      "nonvacuity": "The first coefficient equal to one forces A to be nonzero and fixes its Laurent order at one.",
+      "quantifiers": "Both coefficient equalities apply to every A considered a solution, including the existential witness.",
+      "scope_and_credit": "These are the A379764 normalization and coefficient interpretation recorded in the TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the root j = 0 contributes once. Positive square degrees have both signs of the root as separate contributions.",
+      "clause": "theta-four",
+      "conclusion": "The Lean coefficient formula represents the full bilateral theta series used on the right side.",
+      "definitions": "By j² = N the contribution of (-x)^{j²} is (-1)^N in degree N. All such j lie in [-N,N].",
+      "dependencies": "The title at source line 131 gives the full theta sum. EXAMPLE lines 269–271 display twice that series.",
+      "hypotheses": "The theta series is defined over ℚ independently of the choice of normalized series A.",
+      "nonvacuity": "In degree zero theta4 has coefficient one. Its first positive coefficient is negative two.",
+      "quantifiers": "For every natural degree N, the coefficient counts every integer j whose square is N, with its indicated sign.",
+      "scope_and_credit": "This is the Jacobi theta series as normalized in Hanna's A379764, with the factor two applied in the equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = -1 the outer exponent is zero. At j = 0 the term is 1 - 4A, and at j = 1 it vanishes.",
+      "clause": "integer-laurent-summand",
+      "conclusion": "The target has the exact subtraction term 4A and raises the entire difference to exponent j + 1.",
+      "definitions": "HahnSeries.ofPowerSeries embeds A in the Laurent field and all powers indexed by n or n + 1 are integer powers.",
+      "dependencies": "The source title displays 4^j A^j and FORMULA (1) writes the equivalent power of 4A. Dossier line 23 specifies the Laurent field.",
+      "hypotheses": "The series A used in the generating equation is normalized, so it is nonzero of Laurent order one.",
+      "nonvacuity": "Negative indices are included and use Laurent inverses. The summand at j = 0 has constant coefficient one.",
+      "quantifiers": "The summand index runs over all integers. Every occurrence of the summand uses the same input power series A.",
+      "scope_and_credit": "This is Hanna's summand with the binding formal interpretation for negative exponents, without any complex analytic evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test includes N = 0 and the first permitted window K = N + 1, with both endpoints present.",
+      "clause": "every-coefficient-window",
+      "conclusion": "The finite sum of the summand coefficients equals exactly twice the Nth coefficient of the Jacobi theta series.",
+      "definitions": "Finset.Icc on integers includes both endpoints and the Laurent coefficient at the integer image of N is extracted.",
+      "dependencies": "A379764 gives the bilateral identity. The finite symmetric windows are the source interpretation recorded in dossier line 23.",
+      "hypotheses": "The window condition K ≥ N + 1 is imposed for each degree on a series that also meets the two normalization equalities.",
+      "nonvacuity": "For every degree the permitted K form a nonempty set, and the existence clause asserts a series meeting all these tests.",
+      "quantifiers": "Every natural degree N and every natural window size K at least N + 1 must satisfy the equation.",
+      "scope_and_credit": "This comparison covers equality of nonnegative coefficients with the dossier's finite windows. It asserts no analytic convergence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient assertion starts at n = 1. The normalization fixes n = 0 separately and the coefficient claim never covers negative indices.",
+      "clause": "universal-integral-coefficient",
+      "conclusion": "The coefficient of each eligible index has an integer witness, and this same witness is used for parity, congruence and divisibility.",
+      "definitions": "The equality uses the canonical cast ℤ → ℚ and identifies m with the coefficient [x^n]A(x).",
+      "dependencies": "The COMMENTS quantify over positive indices. The dossier lines 34–37 record the integer witness required in the rational formalization.",
+      "hypotheses": "IsGF and n > 0 are the only hypotheses on A and n. Integrality is a conclusion and is never assumed.",
+      "nonvacuity": "The existence conjunct supplies an admissible A and n = 1 supplies an admissible index with m = 1.",
+      "quantifiers": "For each normalized solution A and each positive natural n, there exists an integer m. Positive natural and positive integer indices coincide here.",
+      "scope_and_credit": "Hanna's sequence is interpreted as integer-valued. The formalization proves the required integrality for every rational solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-index restriction is essential. At degree zero the normalized coefficient is even while zero is a square.",
+      "clause": "parity-iff-square",
+      "conclusion": "Oddness implies a square index and a square index implies oddness, as in COMMENTS paragraph one.",
+      "definitions": "Odd m is integer oddness and IsSquare n means n is the square of a natural number.",
+      "dependencies": "The primary assertion is the exact OEIS A379764 COMMENTS first paragraph at source.html line 200.",
+      "hypotheses": "A satisfies IsGF, n is positive, and m is tied to a(n) by the equality with its rational image.",
+      "nonvacuity": "The source examples at indices one and two illustrate the square and nonsquare cases. Existence is required independently.",
+      "quantifiers": "Every positive natural index of every normalized solution is covered, using its integer coefficient witness.",
+      "scope_and_credit": "This is Hanna's first conjecture. The stronger modulo-four clauses also imply it and the combined target retains it explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the sign is +1 and for n = 4 the sign is -1. The positive index makes n − 1 unambiguous.",
+      "clause": "signed-mod-four-iff-square",
+      "conclusion": "Congruence to the signed residue is equivalent to the index being square, with both directions present.",
+      "definitions": "ZMOD 4 is congruence on integers. The integer base is -1 and the natural exponent is n − 1.",
+      "dependencies": "OEIS A379764 COMMENTS second paragraph at source.html line 202 gives this exponent, modulus and biconditional.",
+      "hypotheses": "The only index restriction is n > 0. There is no added parity hypothesis on n or m.",
+      "nonvacuity": "Both square signs occur among the source examples: a(1) = 1 and a(4) = 255 ≡ -1 mod 4.",
+      "quantifiers": "The biconditional holds at every positive index of every normalized solution, using the same integral coefficient.",
+      "scope_and_credit": "This is the signed-residue part of Hanna's second conjecture. It covers the whole positive-index range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause applies at n = 2 and has no separate demand at n = 1. The ambient positive-index guard remains.",
+      "clause": "nonsquare-divisibility",
+      "conclusion": "At a nonsquare index the coefficient is divisible by four. This is required in addition to the biconditional.",
+      "definitions": "The divisor is the integer 4, and Lean's divisibility asserts the zero congruence class modulo four for m.",
+      "dependencies": "The final words in OEIS A379764 COMMENTS paragraph two, source.html line 202, explicitly demand divisibility.",
+      "hypotheses": "In addition to IsGF and n > 0, this implication assumes that the index n is not a square.",
+      "nonvacuity": "The positive nonsquare index 2 exists and its example coefficient is 4. That example illustrates rather than proves the universal statement.",
+      "quantifiers": "Every positive nonsquare n of every normalized solution is covered, with the same integer m as in the other clauses.",
+      "scope_and_credit": "This is the second obligation within Hanna's second conjecture and uses Hanna's fixed modulus and series.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ec22e61a6507a88f2c1d8b7173afc806d1504206ef4623bd75b94d358488214",
+  "repository": "lean4human/L4H-20261210-121144-FB7D-oeis-a379764-hanna-theta-mod-four",
+  "reviewer_operation": "site-review-HYeZxQVQ3w_n5gyKOBuIudsmmbhJAXgndIun2U1m4Lo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two conjectures in OEIS A379764 COMMENTS are read with the generating equation in the title and FORMULA (1), the positive starting index in OFFSET and the first coefficient in EXAMPLE. The audit records the Jacobi theta series, rational Laurent summand, normalization and every coefficient window from the binding convention in issue 18830. It checks normalized existence, integer coefficients for every normalized solution and every positive index, both square biconditionals and nonsquare divisibility. The other FORMULA and EXAMPLE items are statements, and the A378582 cross-reference is to a distinct generating series.",
+  "source_digest": "5ff78a9a6ea0204f62152def83b9fcbc38303e40422e2f84597935b88a29f933",
+  "target_id": "proposition"
+}

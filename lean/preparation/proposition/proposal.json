@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that the normalized generating equation below has a solution $A(x)\\in\\mathbb{Q}[[x]]$.",
+      "id": "normalized-solution-exists",
+      "lean_fragment": "(∃ A, HannaA379764.IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization is $[x^0]A(x)=0$ and $[x^1]A(x)=1$.",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\theta_4(x)=\\sum_{j\\in\\mathbb{Z}}(-x)^{j^2}",
+      "id": "theta-four",
+      "lean_fragment": "mk fun N => ∑ n ∈ Finset.Icc (-(N : ℤ)) N, if n ^ 2 = (N : ℤ) then (-1 : ℚ) ^ N else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_j(A)=\\bigl(4^j A(x)^j-4A(x)\\bigr)^{j+1}",
+      "id": "integer-laurent-summand",
+      "lean_fragment": "def HannaA379764.term (A : PowerSeries ℚ) (n : ℤ) : LaurentSeries ℚ :=\n  let B : LaurentSeries ℚ := HahnSeries.ofPowerSeries ℤ ℚ A\n  ((4 : LaurentSeries ℚ) ^ n * B ^ n - 4 * B) ^ (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $N,K\\in\\mathbb{N}$ with $K\\ge N+1$, require\n$$\\sum_{j=-K}^{K}[x^N]S_j(A)=2[x^N]\\theta_4(x).$$",
+      "id": "every-coefficient-window",
+      "lean_fragment": "∀ N K : ℕ, N + 1 ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (HannaA379764.term A j).coeff (N : ℤ)) =\n        2 * coeff N HannaA379764.theta4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every normalized solution, write $a(n)=[x^n]A(x)$. Prove that for each integer $n>0$, $a(n)$ is the image of an integer $m$ in $\\mathbb{Q}$",
+      "id": "universal-integral-coefficient",
+      "lean_fragment": "∀ A, HannaA379764.IsGF A → ∀ n : ℕ, 0 < n → ∃ m : ℤ, coeff n A = m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m$ is odd if and only if $n$ is a perfect square.",
+      "id": "parity-iff-square",
+      "lean_fragment": "(Odd m ↔ IsSquare n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m\\equiv(-1)^{n-1}\\pmod 4$ if and only if $n$ is a perfect square.",
+      "id": "signed-mod-four-iff-square",
+      "lean_fragment": "(m ≡ (-1) ^ (n - 1) [ZMOD 4] ↔ IsSquare n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n$ is a nonsquare, then $4\\mid m$.",
+      "id": "nonsquare-divisibility",
+      "lean_fragment": "(¬ IsSquare n → (4 : ℤ) ∣ m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c7ad2fde0c7228dc7898f904ac67a6bb82b1ca1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the coefficientwise meaning of the bilateral sum explicit in rational Laurent series. It requires a normalized solution and proves integrality and all the stated positive-index conditions for every normalized rational solution.",
+      "credit": "Paul D. Hanna states the two conjectures in the first and second COMMENTS paragraphs of OEIS A379764. The AUTHOR field dates the entry to January 13, 2025. TrureTuring specifies the formal conventions in issue 18830 and proves the combined target in HannaThetaFourModFour.result.",
+      "motivation": "The Jacobi theta generating equation implicitly defines a series with complicated coefficients. Hanna asked whether the square indices can be recognized by parity and whether the coefficients satisfy an exact modulo-four pattern.",
+      "statement": "Prove that the normalized generating equation below has a solution $A(x)\\in\\mathbb{Q}[[x]]$. For every normalized solution, write $a(n)=[x^n]A(x)$. Prove that for each integer $n>0$, $a(n)$ is the image of an integer $m$ in $\\mathbb{Q}$ and that this integer satisfies both conjectures.\n\n1. $m$ is odd if and only if $n$ is a perfect square.\n2. $m\\equiv(-1)^{n-1}\\pmod 4$ if and only if $n$ is a perfect square. If $n$ is a nonsquare, then $4\\mid m$.",
+      "title": "Hanna’s parity and modulo-four conjectures for the Jacobi theta generating equation (OEIS A379764)"
+    },
+    "zh": {
+      "contribution": "Lean 用有理系数形式洛朗级数明确双边和的逐系数解释。冻结命题要求归一化解存在，并对任意归一化有理解要求全部正次项系数的整性、奇偶性及模四结论。",
+      "credit": "Paul D. Hanna 在 OEIS A379764 的 COMMENTS 栏第 1、2 段提出这两条猜想。AUTHOR 栏将条目日期记为 2025 年 1 月 13 日。TrureTuring 在议题 18830 中给出形式化约定，并在 HannaThetaFourModFour.result 中证明合并后的命题。",
+      "motivation": "雅可比 theta 方程隐式决定一列增长很快的系数。Hanna 问这些系数的奇偶性是否恰好识别平方下标，以及每项系数模四时是否满足给定的精确规律。",
+      "statement": "证明下述归一化生成方程在 $\\mathbb{Q}[[x]]$ 中有解。对任意归一化解 $A(x)$，记 $a(n)=[x^n]A(x)$。证明对每个正整数 $n$，系数 $a(n)$ 是某个整数 $m$ 在 $\\mathbb{Q}$ 中的像，并且该整数满足以下两条猜想。\n\n1. $m$ 为奇数当且仅当 $n$ 是完全平方数。\n2. $m\\equiv(-1)^{n-1}\\pmod 4$ 当且仅当 $n$ 是完全平方数。若 $n$ 不是完全平方数，则 $4\\mid m$。",
+      "title": "Hanna 关于雅可比 theta 生成方程的奇偶性与模 4 猜想（OEIS A379764）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121144-FB7D-oeis-a379764-hanna-theta-mod-four",
+  "review_scope": {
+    "boundary_cases": "Normalization fixes a(0) = 0 and a(1) = 1. The equation includes degree zero and the smallest allowed window, while both coefficient conjectures begin at n = 1.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists. For each admissible series and index, one integer equal to the rational coefficient satisfies both square biconditionals and the nonsquare divisibility implication.",
+      "correspondence": "The frozen target uses PowerSeries, LaurentSeries, a closed integer interval and an explicit integer witness. The proposition contains both original conjectures with both biconditionals intact.",
+      "definitions": "The title and FORMULA (1) give the bilateral summand and Jacobi theta identity. The left side is read coefficientwise over rational Laurent series using the binding convention in issue 18830.",
+      "hypotheses": "Every series in the universal clause is a normalized rational formal power series satisfying all coefficient windows. The coefficient conclusions range over positive indices only.",
+      "reviewer": "site-review-HYeZxQVQ3w_n5gyKOBuIudsmmbhJAXgndIun2U1m4Lo",
+      "scope": "The formalization is specific to OEIS A379764 and its recorded finite-window convention. The positive-index arithmetic has the complete scope of both COMMENTS paragraphs.",
+      "source_statement": "OEIS A379764 COMMENTS paragraphs 1 and 2 give the odd-square equivalence, signed congruence equivalence and nonsquare divisibility at every positive index."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. Its source interpretation is the one recorded in TrureTuring issue 18830. The separately cited TrureTuring theorem supplies the proof, and the target itself does not depend on it.",
+    "domains": "A lies in ℚ[[x]], the summand in ℚ((x)), the summand index and coefficient witness in ℤ, and the coefficient degree, window bound and positive index in ℕ.",
+    "nonvacuity": "Existence requires an actual series satisfying all the normalized equations. The universal clause then includes n = 1, n = 2 and every larger index.",
+    "preparer": "site-publication-7c7ad2fde0c7228dc7898f904ac67a6bb82b1ca1",
+    "reviewer": "site-review-HYeZxQVQ3w_n5gyKOBuIudsmmbhJAXgndIun2U1m4Lo",
+    "source_sha256": "5ff78a9a6ea0204f62152def83b9fcbc38303e40422e2f84597935b88a29f933",
+    "target_digest": "d0fa16e4df59e53b7d3f48af31cc5966cb1e8d4d19ee836c6d05aec04626e502"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A379764, COMMENTS, first and second paragraphs. Both start “Conjecture: for n > 0”. The entry title and FORMULA (1) give the defining identity. The first coefficient is shown in DATA and EXAMPLE, with first index 1 in OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna gave the two conjectures in A379764. The TrureTuring project proves the existence of a normalized rational solution, integrality of each positive-index coefficient, and both conjectures for every normalized solution in D5.S1.Recurrence.Bilateral.HannaThetaFourModFour.result under the coefficientwise convention recorded in issue #18830.",
+    "revision": "7c7ad2fde0c7228dc7898f904ac67a6bb82b1ca1",
+    "sha256": "5ff78a9a6ea0204f62152def83b9fcbc38303e40422e2f84597935b88a29f933"
+  },
+  "source_digest": "5ff78a9a6ea0204f62152def83b9fcbc38303e40422e2f84597935b88a29f933",
+  "sources": {
+    "README.md": {
+      "sha256": "5ff78a9a6ea0204f62152def83b9fcbc38303e40422e2f84597935b88a29f933"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- The Jacobi theta series with sign `(-1)^N` in degree `N` at each square contribution. -/\nnoncomputable def HannaA379764.theta4 : PowerSeries ℚ :=\n  mk fun N => ∑ n ∈ Finset.Icc (-(N : ℤ)) N, if n ^ 2 = (N : ℤ) then (-1 : ℚ) ^ N else 0\n\n/-- The summand uses integer powers in the rational Laurent series field. -/\nnoncomputable def HannaA379764.term (A : PowerSeries ℚ) (n : ℤ) : LaurentSeries ℚ :=\n  let B : LaurentSeries ℚ := HahnSeries.ofPowerSeries ℤ ℚ A\n  ((4 : LaurentSeries ℚ) ^ n * B ^ n - 4 * B) ^ (n + 1)\n\n/-- A normalized solution satisfies the coefficient identity in every specified symmetric window. -/\ndef HannaA379764.IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    ∀ N K : ℕ, N + 1 ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (HannaA379764.term A j).coeff (N : ℤ)) =\n        2 * coeff N HannaA379764.theta4\n\n/-- Existence and the two coefficient conjectures in the COMMENTS of OEIS A379764. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A, HannaA379764.IsGF A) ∧\n    ∀ A, HannaA379764.IsGF A → ∀ n : ℕ, 0 < n → ∃ m : ℤ, coeff n A = m ∧\n      (Odd m ↔ IsSquare n) ∧\n      (m ≡ (-1) ^ (n - 1) [ZMOD 4] ↔ IsSquare n) ∧ (¬ IsSquare n → (4 : ℤ) ∣ m)\n",
+    "state": "preparing",
+    "target_digest": "d0fa16e4df59e53b7d3f48af31cc5966cb1e8d4d19ee836c6d05aec04626e502"
+  },
+  "target_id": "proposition"
+}
